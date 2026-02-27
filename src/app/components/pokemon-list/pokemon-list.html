@@ -1,0 +1,65 @@
+<!-- Banner de 30 aniversario Pokémon -->
+<div class="anniversary-banner">
+  <h1>POKÉDEX</h1>
+  <p class="anniversary-text">{{ anniversaryMessage }}</p>
+  <p class="subtitle">1996 - 2026 • 30 años de aventuras</p>
+</div>
+
+<!-- Estado de carga -->
+<div *ngIf="loading" class="loading-container">
+  <div class="pokeball-loader"></div>
+  <p>Cargando Pokémon...</p>
+</div>
+
+<!-- Mensaje de error -->
+<div *ngIf="error && !loading" class="error-message">
+  <p>{{ error }}</p>
+</div>
+
+<!-- Grid de Pokémon - SOLO MOSTRAR CUANDO NO ESTÉ CARGANDO Y HAYA POKÉMON -->
+<div *ngIf="!loading && pokemonList.length > 0" class="pokemon-grid">
+  <div 
+    *ngFor="let pokemon of pokemonList" 
+    class="pokemon-card"
+    [style.--type-color]="getTypeColor(pokemon.types[0].type.name)"
+  >
+    <div class="card-header">
+      <span class="pokemon-id">#{{ pokemon.id.toString().padStart(3, '0') }}</span>
+      <img 
+        [src]="pokemon.sprites.other?.['official-artwork']?.front_default || pokemon.sprites.front_default" 
+        [alt]="pokemon.name"
+        class="pokemon-image"
+      >
+    </div>
+    
+    <div class="card-body">
+      <h3 class="pokemon-name">{{ pokemon.name | titlecase }}</h3>
+      
+      <div class="types-container">
+        <span 
+          *ngFor="let type of pokemon.types" 
+          class="type-badge"
+          [style.background-color]="getTypeColor(type.type.name)"
+        >
+          {{ type.type.name | titlecase }}
+        </span>
+      </div>
+      
+      <div class="pokemon-stats">
+        <div class="stat">
+          <span class="stat-label">Altura</span>
+          <span class="stat-value">{{ pokemon.height / 10 }} m</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Peso</span>
+          <span class="stat-value">{{ pokemon.weight / 10 }} kg</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Mensaje si no hay Pokémon -->
+<div *ngIf="!loading && pokemonList.length === 0" class="error-message">
+  <p>No se encontraron Pokémon. Intenta recargar la página.</p>
+</div>
